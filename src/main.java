@@ -1,54 +1,46 @@
 public class main {
 
 
-    public static void initializeEchiquier(String[][] t) {
+    public static void initializeEchiquier(int[][] t) {
 
-        for (int i = 0; i < t.length; i++) {
-            for (int j = 0; j < t[i].length; j++) {
-                t[i][j] = "█  ";
-            }
-        }
 
         for (int i = 0; i < 8; i++) {
-            t[6][i] = "WP ";
+            t[6][i] = 1;
 
         }
         for (int i = 0; i < 8; i++) {
-            t[1][i] = "BP ";
+            t[1][i] = -1;
 
         }
-        t[0][0] = "BR ";
-        t[0][7] = "BR ";
+        t[0][0] = -4;
+        t[0][7] = -4;
 
-        t[0][1] = "BN ";
-        t[0][6] = "BN ";
+        t[0][1] = -2;
+        t[0][6] = -2;
 
-        t[0][2] = "BB ";
-        t[0][5] = "BB ";
+        t[0][2] = -3;
+        t[0][5] = -3;
 
-        t[0][3] = "Q ";
-        t[0][4] = "K ";
+        t[0][3] = -9;
+        t[0][4] = -10;
 
-        t[7][0] = "BR ";
-        t[7][7] = "BR ";
+        t[0][0] = 4;
+        t[0][7] = 4;
 
-        t[7][1] = "BN ";
-        t[7][6] = "BN ";
+        t[0][1] = 2;
+        t[0][6] = 2;
 
-        t[7][2] = "BB ";
-        t[7][5] = "BB ";
+        t[0][2] = 3;
+        t[0][5] = 3;
 
-        t[7][3] = "Q ";
-        t[7][4] = "K ";
+        t[0][4] = 9;
+        t[0][3] = 10;
 
     }
 
     public static void main (String[] args) {
 
-        String[][] echiquier = new String[8][8];
-
-
-
+        int[][] echiquier = new int[8][8];
 
         for (int i = 0; i < echiquier.length; i++) {
 
