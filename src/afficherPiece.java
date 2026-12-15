@@ -10,7 +10,7 @@ public class afficherPiece {
         switch (piece) {
 
             case 0:
-                System.out.print(".");
+                System.out.print(" ");
                 break;
             case 1:
                 System.out.print("P");

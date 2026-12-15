@@ -1,8 +1,6 @@
 public class afficherEchiquier {
 
     public static void afficherEchiquier(int[][] t) {
-
-
         String colonnes = "abcdefgh";
         String fond;
 
@@ -48,4 +46,10 @@ public class afficherEchiquier {
         }
         System.out.println();
     }
+
+    public static void clear() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
 }
