@@ -81,7 +81,7 @@ public class mouvement {
         while (l != la || c != ca) {
                 l += pasVertical;
                 c += pasHorizontal;
-                if ((l!= la || c != ca) && echiquier[l][c] != 0) {
+                if ((l!= la || c != ca) && echiquier[l][c] != 0) { // verifie si il y'a une pièce en chemin
                     return false;
                 }
 
@@ -112,6 +112,63 @@ public class mouvement {
             return false;
 
         }
+
+        return true;
+    }
+
+    public static int[][] getSlidingMoves(int[][] echiquier, int ld, int cd, int la, int ca, int typePiece) {
+
+        int[][] direction = new int[2][2];
+
+        return direction;
+    }
+
+
+    public static boolean moveSlidingPiece(int[][] echiquier, int ld, int cd, int la, int ca, int typePiece) {
+        // rook
+        if (Math.abs(typePiece) == 2) {
+            if (ld != la && cd != ca) {
+                return false;
+            }
+        }
+        // bishop
+        else if (Math.abs(typePiece) == 4) {
+            if ((Math.abs(la - ld) != Math.abs(ca - cd))) {
+                return false;
+            }
+
+        }
+        // queen
+        else if (Math.abs(typePiece) == 5) {
+            if (((Math.abs(la - ld) - Math.abs(ca - cd)) != 0) || (ld != la && cd != ca)) {
+
+                return false;
+            }
+
+        }
+        else {
+            return false;
+        }
+
+        int pasVertical = Integer.compare(la, ld); // renvoie le signe de la soustraction de la par ld. Donc positif si la > ld, nul si la == ld, negatif si la < ld
+        int pasHorizontal = Integer.compare(ca, cd);
+
+        int l = ld;
+        int c = cd;
+
+        while (l != la || c != ca) {
+
+            l += pasVertical;
+            c += pasHorizontal;
+
+            if ((l!= la || c != ca) && echiquier[l][c] != 0) { // verifie si il y'a une pièce en chemin
+                return false;
+            }
+        }
+        if (echiquier[la][ca] * echiquier[ld][cd] > 0) { // - fois - donne +, + fois + donne +, alors si on a un resultat positif c'est que les deux cases sont occupées par la meme couleur
+            return false;
+        }
+
 
         return true;
     }
