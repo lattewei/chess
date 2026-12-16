@@ -49,48 +49,46 @@ public class mouvement {
         return coup;
     }
 
-    public static boolean moveRook(int[][] echiquier, int lignedepart, int colonnedepart, int lignearrivee, int colonnearrivee) {
+    public static boolean moveRook(int[][] echiquier, int ld, int cd, int la, int ca) {
 
-        if ((lignedepart != lignearrivee && colonnedepart != colonnearrivee) || (lignedepart == lignearrivee && colonnedepart == colonnearrivee)) { // verifie si on essaye de bouger en diagonale ou si on ne bouge pas du tout
+        if ((ld != la && cd != ca) || (ld == la && cd == ca)) { // verifie si on essaye de bouger en diagonale ou si on ne bouge pas du tout
             return false;
         }
 
-        boolean vertical = false;
-        boolean horizontal = false;
-        int pas = 0;
-        int l = lignedepart;
-        int c = colonnedepart;
+        int pasVertical = 0;
+        int pasHorizontal = 0;
+        int l = ld;
+        int c = cd;
 
-        if (lignedepart != lignearrivee) {
-            vertical = true;
-            if (lignearrivee - lignedepart < 0) {
-                pas = -1;
+
+        if (ld != la) {
+            if (la - ld < 0) {
+                pasVertical = -1;
             }
             else {
-                pas = 1;
+                pasVertical = 1;
             }
         }
         else {
-            horizontal = false;
-            if (colonnearrivee - colonnedepart < 0) {
-                pas = -1;
+            if (ca - cd < 0) {
+                pasHorizontal = -1;
             }
             else {
-                pas = 1;
+                pasHorizontal = 1;
             }
         }
 
-        if (vertical) {
-
-            while (lignearrivee - lignedepart != 0) {
-
-
-
-            }
+        while (l != la || c != ca) {
+                l += pasVertical;
+                c += pasHorizontal;
+                if ((l!= la || c != ca) && echiquier[l][c] != 0) {
+                    return false;
+                }
 
         }
-
-
+        if (echiquier[la][ca] * echiquier[ld][cd] > 0) { // verifie si la piece sur la case de depart et la piece sur la case d'arrivee ont le meme signe. Si oui, elles sont de la meme couleur = impossible de manger
+            return false;
+        }
 
         return true;
     }
