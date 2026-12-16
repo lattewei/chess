@@ -86,8 +86,31 @@ public class mouvement {
                 }
 
         }
-        if (echiquier[la][ca] * echiquier[ld][cd] > 0) { // verifie si la piece sur la case de depart et la piece sur la case d'arrivee ont le meme signe. Si oui, elles sont de la meme couleur = impossible de manger
+        if (echiquier[la][ca] * echiquier[ld][cd] > 0) { // - fois - donne +, + fois + donne +, alors si on a un resultat positif c'est que les deux cases sont occupées par la meme couleur
             return false;
+        }
+
+        return true;
+    }
+
+
+    public static boolean moveKnight(int[][] echiquier, int ld, int cd, int la, int ca) {
+
+        if (ld == la && cd == ca) { // verifie si on essaye de bouger sur la meme case
+            return false;
+        }
+
+        int vertical = Math.abs(la-ld);
+        int horizontal = Math.abs(ca-cd);
+
+        if (!((vertical == 2 && horizontal == 1) || (vertical == 1 && horizontal == 2))) {
+            return false;
+        }
+
+        if (echiquier[ld][cd] * echiquier[la][ca] > 0) {
+
+            return false;
+
         }
 
         return true;
