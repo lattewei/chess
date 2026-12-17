@@ -1,6 +1,6 @@
-public class initialiserEchiquier {
+public class Initialisation {
 
-    public static void initializeEchiquier(int[][] t) {
+    public static void initialiserEchiquier(int[][] t) {
 
 
         for (int i = 0; i < 8; i++) {

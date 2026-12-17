@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class main {
+public class Main {
 
     public static void main (String[] args) {
 
@@ -9,10 +9,12 @@ public class main {
         String coordinate;
         int ligneDepart, colonneDepart, ligneArrivee, colonneArrivee;
 
-        afficherEchiquier.clear();
-        initialiserEchiquier.initializeEchiquier(echiquier);
+        int[][] directions;
 
-        afficherEchiquier.afficherEchiquier(echiquier);
+        Affichage.clear();
+        Initialisation.initialiserEchiquier(echiquier);
+
+        Affichage.afficherEchiquier(echiquier);
 
         int[] posDepart = new int[2];
         int[] posArrivee = new int[2];
@@ -21,10 +23,10 @@ public class main {
         while (enCours) {
 
 
-            mouvement.deplacerPiece(echiquier, mouvement.saisirCoup(sc));
+            Mouvement.deplacerPiece(echiquier, Utilisateur.saisirCoup(sc));
 
-            afficherEchiquier.clear();
-            afficherEchiquier.afficherEchiquier(echiquier);
+            Affichage.clear();
+            Affichage.afficherEchiquier(echiquier);
 
 
         }

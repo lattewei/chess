@@ -1,6 +1,6 @@
-import java.util.Scanner;
+import java.util.ArrayList;
 
-public class mouvement {
+public class Mouvement {
 
     public static void deplacerPiece(int[][] echiquier, int[] coup) {
         if (echiquier[coup[0]][coup[1]] != 0) {
@@ -11,43 +11,6 @@ public class mouvement {
 
     }
 
-    public static int[] saisirCoup(Scanner sc) {
-
-        String saisie;
-        int[] coup = new int[4];
-        boolean enCours = false;
-        int[] pos = new int[2];
-
-
-        do {
-            System.out.println("Entrez la première coordonnée");
-            saisie = sc.nextLine();
-            if (saisie.equals("quit")) {
-                return null;
-            }
-
-            pos = convertCoordinates.convertir(saisie);
-            coup[0] = pos[0];
-            coup[1] = pos[1];
-
-        } while (pos[0] == -1 || pos[1] == -1);
-
-        do {
-
-            System.out.println("Entrez la deuxième coordonnée");
-            saisie = sc.nextLine();
-            if (saisie.equals("quit")) {
-                return null;
-            }
-
-            pos = convertCoordinates.convertir(saisie);
-            coup[2] = pos[0];
-            coup[3] = pos[1];
-
-        } while (pos[0] == -1 || pos[1] == -1);
-
-        return coup;
-    }
 
     public static boolean moveRook(int[][] echiquier, int ld, int cd, int la, int ca) {
 
@@ -172,6 +135,35 @@ public class mouvement {
 
         return true;
     }
+
+    public static ArrayList<int[]> coupGlissants(int[][] echiquier, int ld, int cd, int[] direction) {
+
+        ArrayList<int[]> coordonneeValides = new ArrayList<>();
+
+        int l = ld;
+        int c = cd;
+
+
+        while ((l <= 7 && c <= 7) && (l >= 0 && c >= 0)) {
+
+            if (echiquier[l][c] == 0) {
+
+                coordonneeValides.add(new int[]{l, c});
+            }
+            else if (echiquier[l][c] != 0) {
+                if (echiquier[ld][cd] * echiquier[l][c] < 0) {
+                    coordonneeValides.add(new int[]{l, c});
+                    return coordonneeValides;
+
+                }
+                else {
+                    return coordonneeValides;
+                }
+            }
+
+            l += direction[0];
+            c += direction[1];
+        }
+        return coordonneeValides;
+    }
 }
-
-
