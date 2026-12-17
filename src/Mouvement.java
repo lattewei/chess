@@ -186,8 +186,8 @@ public class Mouvement {
 
         ArrayList<int[]> coordonneeValides = new ArrayList<>();
 
-        int l = ld;
-        int c = cd;
+        int l = ld + direction[0];
+        int c = cd + direction[1];
 
 
         while ((l <= 7 && c <= 7) && (l >= 0 && c >= 0)) {
@@ -211,5 +211,10 @@ public class Mouvement {
             c += direction[1];
         }
         return coordonneeValides;
+    }
+
+
+    public static ArrayList<int[]> coupsPossibles(int[][] plateau, int couleur) {
+        
     }
 }
