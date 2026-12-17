@@ -79,11 +79,24 @@ public class Mouvement {
         return true;
     }
 
-    public static int[][] getSlidingMoves(int[][] echiquier, int ld, int cd, int la, int ca, int typePiece) {
+    public static boolean moveKing(int[][] echiquier, int ld, int cd, int la, int ca) {
+        if(ld == la && cd == ca) {
+            return false;
+        }
 
-        int[][] direction = new int[2][2];
+        int vertical = Math.abs(la-ld);
+        int horizontal = Math.abs(ca-cd);
 
-        return direction;
+        if (vertical > 1 || horizontal > 1) {
+            return false;
+        }
+
+        if(echiquier[ld][cd] * echiquier[la][ca] > 0) {
+            return false;
+        }
+
+        return true;
+
     }
 
 
@@ -134,6 +147,39 @@ public class Mouvement {
 
 
         return true;
+    }
+
+    public static boolean movePawn(int[][] echiquier, int ld, int cd, int la, int ca) {
+        int direction;
+
+        if(echiquier[ld][cd] > 0){
+            direction = -1; //blanc
+        } else {
+            direction = 1; //noir
+        }
+
+
+        // Avancer d'une case
+        if (cd == ca && la == ld + direction && echiquier[la][cd] == 0) {
+            return true;
+        }
+
+        // Avancer de deux cases
+        if (cd == ca && la == ld + 2*direction && echiquier[la][cd] == 0
+                && echiquier[ld + direction][cd] == 0
+                && (ld == 6 || ld == 1) ) {
+
+            return true;
+
+        }
+
+        // En diagonale
+        if (Math.abs(ca - cd) == 1 && la == ld + direction && echiquier[la][ca] != 0
+                && echiquier[ld][cd] * echiquier[la][ca] < 0) {
+
+            return true;
+        }
+        return false;
     }
 
     public static ArrayList<int[]> coupGlissants(int[][] echiquier, int ld, int cd, int[] direction) {
