@@ -10,51 +10,7 @@ public class Mouvement {
         }
 
     }
-    public static boolean moveRook(int[][] echiquier, int ld, int cd, int la, int ca) {
-
-        if ((ld != la && cd != ca) || (ld == la && cd == ca)) { // verifie si on essaye de bouger en diagonale ou si on ne bouge pas du tout
-            return false;
-        }
-
-        int pasVertical = 0;
-        int pasHorizontal = 0;
-        int l = ld;
-        int c = cd;
-
-
-        if (ld != la) {
-            if (la - ld < 0) {
-                pasVertical = -1;
-            }
-            else {
-                pasVertical = 1;
-            }
-        }
-        else {
-            if (ca - cd < 0) {
-                pasHorizontal = -1;
-            }
-            else {
-                pasHorizontal = 1;
-            }
-        }
-
-        while (l != la || c != ca) {
-                l += pasVertical;
-                c += pasHorizontal;
-                if ((l!= la || c != ca) && echiquier[l][c] != 0) { // verifie si il y'a une pièce en chemin
-                    return false;
-                }
-
-        }
-        if (echiquier[la][ca] * echiquier[ld][cd] > 0) { // - fois - donne +, + fois + donne +, alors si on a un resultat positif c'est que les deux cases sont occupées par la meme couleur
-            return false;
-        }
-
-        return true;
-    }
-
-
+    
     public static boolean moveKnight(int[][] echiquier, int ld, int cd, int la, int ca) {
 
         if (ld == la && cd == ca) { // verifie si on essaye de bouger sur la meme case
@@ -95,56 +51,6 @@ public class Mouvement {
 
         return true;
 
-    }
-
-
-    public static boolean moveSlidingPiece(int[][] echiquier, int ld, int cd, int la, int ca, int typePiece) {
-        // rook
-        if (Math.abs(typePiece) == 2) {
-            if (ld != la && cd != ca) {
-                return false;
-            }
-        }
-        // bishop
-        else if (Math.abs(typePiece) == 4) {
-            if ((Math.abs(la - ld) != Math.abs(ca - cd))) {
-                return false;
-            }
-
-        }
-        // queen
-        else if (Math.abs(typePiece) == 5) {
-            if (((Math.abs(la - ld) - Math.abs(ca - cd)) != 0) || (ld != la && cd != ca)) {
-
-                return false;
-            }
-
-        }
-        else {
-            return false;
-        }
-
-        int pasVertical = Integer.compare(la, ld); // renvoie le signe de la soustraction de la par ld. Donc positif si la > ld, nul si la == ld, negatif si la < ld
-        int pasHorizontal = Integer.compare(ca, cd);
-
-        int l = ld;
-        int c = cd;
-
-        while (l != la || c != ca) {
-
-            l += pasVertical;
-            c += pasHorizontal;
-
-            if ((l!= la || c != ca) && echiquier[l][c] != 0) { // verifie si il y'a une pièce en chemin
-                return false;
-            }
-        }
-        if (echiquier[la][ca] * echiquier[ld][cd] > 0) { // - fois - donne +, + fois + donne +, alors si on a un resultat positif c'est que les deux cases sont occupées par la meme couleur
-            return false;
-        }
-
-
-        return true;
     }
 
     public static boolean movePawn(int[][] echiquier, int ld, int cd, int la, int ca) {
@@ -192,11 +98,11 @@ public class Mouvement {
 
             if (echiquier[l][c] == 0) {
 
-                coordonneeValides.add(new int[]{l, c});
+                coordonneeValides.add(new int[]{ld, cd, l, c});
             }
             else if (echiquier[l][c] != 0) {
                 if (echiquier[ld][cd] * echiquier[l][c] < 0) {
-                    coordonneeValides.add(new int[]{l, c});
+                    coordonneeValides.add(new int[]{ld, cd, l, c});
                     return coordonneeValides;
 
                 }
@@ -211,8 +117,80 @@ public class Mouvement {
         return coordonneeValides;
     }
 
+    public static int[][] getDirection(int typePiece) {
+        int[][] direction;
+        switch (Math.abs(typePiece)) {
+            case 2:
+                direction = new int[][]{{-1 , 0},{1 , 0},{0 , 1},{0, -1}};
+                break;
+            case 4:
+                direction = new int[][]{{-1 , 1},{-1 , -1},{1 , -1},{1, 1}};
+                break;
+            case 5:
+                direction = new int[][]{{-1 , 1},{-1 , -1},{1 , -1},{1, 1}, {-1 , 0},{1 , 0},{0 , 1},{0, -1}};
+                break;
+            default:
+                direction = new int[0][0];
+        }
+        return direction;
+    }
 
-    public static ArrayList<int[]> coupsPossibles(int[][] plateau, int couleur) {
-        
+
+    public static ArrayList<int[]> coupsPossibles(int[][] echiquier, int couleur) {
+
+        ArrayList<int[]> coups = new ArrayList<>();
+        int[][] direction;
+
+        for (int i = 0; i < echiquier.length; i++) {
+            for (int j = 0; j < echiquier[i].length; j++) {
+
+
+                if (couleur * echiquier[i][j] > 0) {
+                    if (Math.abs(echiquier[i][j]) == 2 || Math.abs(echiquier[i][j]) == 4 || Math.abs(echiquier[i][j]) == 5) {
+                        direction = getDirection(Math.abs(echiquier[i][j]));
+                        for (int d = 0; d < direction.length; d++) {
+                            coups.addAll(coupGlissants(echiquier, i, j, direction[d]));
+                        }
+                    }
+
+
+
+                    else if (Math.abs(echiquier[i][j]) == 1) {
+                        for (int x = 0; x < echiquier.length; x++) {
+                            for (int y = 0; y < echiquier[x].length; y++) {
+                                if (movePawn(echiquier, i, j, x, y)) {
+                                    coups.add(new int[]{i, j, x, y});
+                                }
+
+                                }
+                            }
+                        }
+                    else if (Math.abs(echiquier[i][j]) == 3) {
+
+                        for (int x = 0; x < echiquier.length; x++) {
+                            for (int y = 0; y < echiquier[x].length; y++) {
+                                if (moveKnight(echiquier, i, j, x, y)) {
+                                    coups.add(new int[]{i, j, x, y});
+                                }
+
+                            }
+                        }
+                    }
+                    else if (Math.abs(echiquier[i][j]) == 6) {
+
+                        for (int x = 0; x < echiquier.length; x++) {
+                            for (int y = 0; y < echiquier[x].length; y++) {
+                                if (moveKing(echiquier, i, j, x, y)) {
+                                    coups.add(new int[]{i, j, x, y});
+                                }
+
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+        return coups;
     }
 }
