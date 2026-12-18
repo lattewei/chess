@@ -10,8 +10,6 @@ public class Mouvement {
         }
 
     }
-
-
     public static boolean moveRook(int[][] echiquier, int ld, int cd, int la, int ca) {
 
         if ((ld != la && cd != ca) || (ld == la && cd == ca)) { // verifie si on essaye de bouger en diagonale ou si on ne bouge pas du tout
