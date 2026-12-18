@@ -7,4 +7,6 @@ public class Regles {
         return mouvements.isEmpty();
     }
 
+    public static boolean estEnEchec()
+
 }

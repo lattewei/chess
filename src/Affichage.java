@@ -27,43 +27,43 @@ public class Affichage {
         System.out.print("\033[30m");
         switch (piece) {
 
-            case 0:
+            case Constantes.VIDE:
                 System.out.print(" ");
                 break;
-            case 1:
+            case Constantes.PION:
                 System.out.print("P");
                 break;
-            case 2:
+            case Constantes.TOUR:
                 System.out.print("R");
                 break;
-            case 3:
+            case Constantes.CAVALIER:
                 System.out.print("N");
                 break;
-            case 4:
+            case Constantes.FOU:
                 System.out.print("B");
                 break;
-            case 5:
+            case Constantes.DAME:
                 System.out.print("Q");
                 break;
-            case 6:
+            case Constantes.ROI:
                 System.out.print("K");
                 break;
-            case -1:
+            case -Constantes.PION:
                 System.out.print("p");
                 break;
-            case -2:
+            case -Constantes.TOUR:
                 System.out.print("r");
                 break;
-            case -3:
+            case -Constantes.CAVALIER:
                 System.out.print("n");
                 break;
-            case -4:
+            case -Constantes.FOU:
                 System.out.print("b");
                 break;
-            case -5:
+            case -Constantes.DAME:
                 System.out.print("q");
                 break;
-            case -6:
+            case -Constantes.ROI:
                 System.out.print("k");
                 break;
         }

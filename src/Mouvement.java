@@ -3,9 +3,9 @@ import java.util.ArrayList;
 public class Mouvement {
 
     public static void deplacerPiece(int[][] echiquier, int[] coup) {
-        if (echiquier[coup[0]][coup[1]] != 0) {
+        if (echiquier[coup[0]][coup[1]] != Constantes.VIDE) {
             echiquier[coup[2]][coup[3]] = echiquier[coup[0]][coup[1]];
-            echiquier[coup[0]][coup[1]] = 0;
+            echiquier[coup[0]][coup[1]] = Constantes.VIDE;
 
         }
 
@@ -54,23 +54,30 @@ public class Mouvement {
     }
 
     public static boolean movePawn(int[][] echiquier, int ld, int cd, int la, int ca) {
+        int couleur;
         int direction;
 
-        if(echiquier[ld][cd] > 0){
-            direction = -1; //blanc
+        if (echiquier[ld][cd] > 0) {
+            couleur = Constantes.BLANC;
         } else {
-            direction = 1; //noir
+            couleur = Constantes.NOIR;
+        }
+
+        if (couleur == Constantes.BLANC) {
+            direction = -1; // les blancs montent
+        } else {
+            direction = 1; // les noirs descendent
         }
 
 
         // Avancer d'une case
-        if (cd == ca && la == ld + direction && echiquier[la][cd] == 0) {
+        if (cd == ca && la == ld + direction && echiquier[la][cd] == Constantes.VIDE) {
             return true;
         }
 
         // Avancer de deux cases
-        if (cd == ca && la == ld + 2*direction && echiquier[la][cd] == 0
-                && echiquier[ld + direction][cd] == 0
+        if (cd == ca && la == ld + 2*direction && echiquier[la][cd] == Constantes.VIDE
+                && echiquier[ld + direction][cd] == Constantes.VIDE
                 && (ld == 6 || ld == 1) ) {
 
             return true;
@@ -78,7 +85,7 @@ public class Mouvement {
         }
 
         // En diagonale
-        if (Math.abs(ca - cd) == 1 && la == ld + direction && echiquier[la][ca] != 0
+        if (Math.abs(ca - cd) == 1 && la == ld + direction && echiquier[la][ca] != Constantes.VIDE
                 && echiquier[ld][cd] * echiquier[la][ca] < 0) {
 
             return true;
@@ -96,11 +103,11 @@ public class Mouvement {
 
         while ((l <= 7 && c <= 7) && (l >= 0 && c >= 0)) {
 
-            if (echiquier[l][c] == 0) {
+            if (echiquier[l][c] == Constantes.VIDE) {
 
                 coordonneeValides.add(new int[]{ld, cd, l, c});
             }
-            else if (echiquier[l][c] != 0) {
+            else if (echiquier[l][c] != Constantes.VIDE) {
                 if (echiquier[ld][cd] * echiquier[l][c] < 0) {
                     coordonneeValides.add(new int[]{ld, cd, l, c});
                     return coordonneeValides;
@@ -120,13 +127,13 @@ public class Mouvement {
     public static int[][] getDirection(int typePiece) {
         int[][] direction;
         switch (Math.abs(typePiece)) {
-            case 2:
+            case Constantes.TOUR:
                 direction = new int[][]{{-1 , 0},{1 , 0},{0 , 1},{0, -1}};
                 break;
-            case 4:
+            case Constantes.FOU:
                 direction = new int[][]{{-1 , 1},{-1 , -1},{1 , -1},{1, 1}};
                 break;
-            case 5:
+            case Constantes.DAME:
                 direction = new int[][]{{-1 , 1},{-1 , -1},{1 , -1},{1, 1}, {-1 , 0},{1 , 0},{0 , 1},{0, -1}};
                 break;
             default:
@@ -146,16 +153,18 @@ public class Mouvement {
 
 
                 if (couleur * echiquier[i][j] > 0) {
-                    if (Math.abs(echiquier[i][j]) == 2 || Math.abs(echiquier[i][j]) == 4 || Math.abs(echiquier[i][j]) == 5) {
-                        direction = getDirection(Math.abs(echiquier[i][j]));
+                    int typePiece = Math.abs(echiquier[i][j]);
+
+                    if (typePiece == Constantes.TOUR || typePiece == Constantes.FOU || typePiece == Constantes.DAME) { // verifie si on a une tour, un fou, ou une dame
+                        direction = getDirection(typePiece);
                         for (int d = 0; d < direction.length; d++) {
-                            coups.addAll(coupGlissants(echiquier, i, j, direction[d]));
+                            coups.addAll(coupGlissants(echiquier, i, j, direction[d])); // addAll ajoute tous les tableaux présent dans la liste dans notre nouvelle liste
                         }
                     }
 
 
 
-                    else if (Math.abs(echiquier[i][j]) == 1) {
+                    else if (typePiece == Constantes.PION) { // verifie si c'est un pion
                         for (int x = 0; x < echiquier.length; x++) {
                             for (int y = 0; y < echiquier[x].length; y++) {
                                 if (movePawn(echiquier, i, j, x, y)) {
@@ -165,7 +174,7 @@ public class Mouvement {
                                 }
                             }
                         }
-                    else if (Math.abs(echiquier[i][j]) == 3) {
+                    else if (typePiece == Constantes.CAVALIER) { // verifie si c'est un cavalier
 
                         for (int x = 0; x < echiquier.length; x++) {
                             for (int y = 0; y < echiquier[x].length; y++) {
@@ -176,7 +185,7 @@ public class Mouvement {
                             }
                         }
                     }
-                    else if (Math.abs(echiquier[i][j]) == 6) {
+                    else if (typePiece == Constantes.ROI) { // verifie si c'est un roi
 
                         for (int x = 0; x < echiquier.length; x++) {
                             for (int y = 0; y < echiquier[x].length; y++) {
