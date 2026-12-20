@@ -121,4 +121,13 @@ public class Affichage {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
+
+    public static void afficherTour(boolean blanc) {
+        if(blanc){
+            System.out.println("Au tour des blancs de jouer !");
+        } else{
+            System.out.println("Au tour des noirs de jouer !");
+        }
+    }
 }
+

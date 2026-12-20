@@ -20,6 +20,12 @@ public class Main {
         int[] posArrivee = new int[2];
 
         boolean enCours = true;
+
+        boolean blanc = true;
+        Affichage.afficherTour(blanc);
+        blanc = !blanc;
+
+
         while (enCours) {
 
 
@@ -27,6 +33,9 @@ public class Main {
 
             Affichage.clear();
             Affichage.afficherEchiquier(echiquier);
+
+            Affichage.afficherTour(blanc);
+            blanc = !blanc;
 
 
         }
