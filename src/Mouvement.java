@@ -3,12 +3,33 @@ import java.util.ArrayList;
 public class Mouvement {
 
     public static void deplacerPiece(int[][] echiquier, int[] coup) {
-        if (echiquier[coup[0]][coup[1]] != Constantes.VIDE) {
-            echiquier[coup[2]][coup[3]] = echiquier[coup[0]][coup[1]];
-            echiquier[coup[0]][coup[1]] = Constantes.VIDE;
 
+        if (coup == null) {
+            return;
         }
 
+        int ld = coup[0];
+        int cd = coup[1];
+        int la = coup[2];
+        int ca = coup[3];
+
+        int piece = echiquier[ld][cd];
+
+        if (piece == Constantes.VIDE || (ld == la && cd == ca)) {
+            return;
+        }
+
+        echiquier[la][ca] = piece;
+        echiquier[ld][cd] = Constantes.VIDE;
+
+        // promotion automatique en dame
+        if (Math.abs(piece) == Constantes.PION && (la == 0 || la == 7)) {
+            if (piece > 0) {
+                echiquier[la][ca] = Constantes.DAME;    // dame blanche
+            } else {
+                echiquier[la][ca] = -Constantes.DAME;   // dame noire
+            }
+        }
     }
     
     public static boolean moveKnight(int[][] echiquier, int ld, int cd, int la, int ca) {

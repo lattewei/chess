@@ -1,11 +1,7 @@
 import java.util.ArrayList;
 
 public class Regles {
-
-    public static boolean estEnPat(ArrayList<int[]> mouvements) {
-
-        return mouvements.isEmpty();
-    }
+    
 
     public static boolean estEnEchec(int [][] echiquier, int couleur) {
        int ligneRoi = 0;
@@ -32,6 +28,50 @@ public class Regles {
             }
         }
         return false;
+    }
+
+    public static ArrayList<int[]> coupsLegaux(int[][] echiquier, int couleur) {
+
+        ArrayList<int[]> brut = Mouvement.coupsPossibles(echiquier, couleur);
+        ArrayList<int[]> legaux = new ArrayList<>();
+        int[][] copie;
+
+        for (int i = 0; i < brut.size(); i++) {
+            int[] coup = brut.get(i);
+
+            copie = new int[8][8];
+            for (int j = 0; j < 8; j++) {
+                copie[j] = echiquier[j].clone();
+
+            }
+            Mouvement.deplacerPiece(copie, coup);
+            if (estEnEchec(copie, couleur) == false) {
+
+                legaux.add(coup);
+
+            }
+
+        }
+
+        return legaux;
+
+
+    }
+
+    public static boolean estEnEchecEtMat(int[][] echiquier, int couleur) {
+
+        if (estEnEchec(echiquier, couleur) && (coupsLegaux(echiquier, couleur).isEmpty())) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean estEnPat(int[][] echiquier, int couleur) {
+        if (coupsLegaux(echiquier, couleur).isEmpty() && (!estEnEchec(echiquier, couleur))) {
+            return true;
+        }
+        return false;
+
     }
 }
 
