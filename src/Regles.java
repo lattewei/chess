@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class Regles {
-    
+
 
     public static boolean estEnEchec(int [][] echiquier, int couleur) {
        int ligneRoi = 0;

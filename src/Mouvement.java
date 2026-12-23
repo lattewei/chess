@@ -75,42 +75,47 @@ public class Mouvement {
     }
 
     public static boolean movePawn(int[][] echiquier, int ld, int cd, int la, int ca) {
-        int couleur;
+
+
+        if (ld < 0 || ld > 7 || cd < 0 || cd > 7
+                || la < 0 || la > 7 || ca < 0 || ca > 7) {
+            return false;
+        }
+
+        int piece = echiquier[ld][cd];
+
+
+        if (piece == Constantes.VIDE) {
+            return false;
+        }
+
+
         int direction;
-
-        if (echiquier[ld][cd] > 0) {
-            couleur = Constantes.BLANC;
+        int rangeeDepart;
+        if (piece > 0) {
+            direction = -1;
+            rangeeDepart = 6;
         } else {
-            couleur = Constantes.NOIR;
-        }
-
-        if (couleur == Constantes.BLANC) {
-            direction = -1; // les blancs montent
-        } else {
-            direction = 1; // les noirs descendent
+            direction = 1;
+            rangeeDepart = 1;
         }
 
 
-        // Avancer d'une case
-        if (cd == ca && la == ld + direction && echiquier[la][cd] == Constantes.VIDE) {
+        if (cd == ca && la == ld + direction && echiquier[la][ca] == Constantes.VIDE) {
             return true;
         }
 
-        // Avancer de deux cases
-        if (cd == ca && la == ld + 2*direction && echiquier[la][cd] == Constantes.VIDE
-                && echiquier[ld + direction][cd] == Constantes.VIDE
-                && (ld == 6 || ld == 1) ) {
 
-            return true;
-
-        }
-
-        // En diagonale
-        if (Math.abs(ca - cd) == 1 && la == ld + direction && echiquier[la][ca] != Constantes.VIDE
-                && echiquier[ld][cd] * echiquier[la][ca] < 0) {
-
+        if (cd == ca && ld == rangeeDepart && la == ld + 2 * direction && echiquier[ld + direction][ca] == Constantes.VIDE && echiquier[la][ca] == Constantes.VIDE) {
             return true;
         }
+
+        if (Math.abs(ca - cd) == 1 && la == ld + direction
+                && echiquier[la][ca] != Constantes.VIDE
+                && piece * echiquier[la][ca] < 0) {
+            return true;
+        }
+
         return false;
     }
 
