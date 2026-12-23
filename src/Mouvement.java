@@ -190,35 +190,53 @@ public class Mouvement {
 
 
 
-                    else if (typePiece == Constantes.PION) { // verifie si c'est un pion
-                        for (int x = 0; x < echiquier.length; x++) {
-                            for (int y = 0; y < echiquier[x].length; y++) {
-                                if (movePawn(echiquier, i, j, x, y)) {
-                                    coups.add(new int[]{i, j, x, y});
-                                }
-
-                                }
-                            }
+                    else if (typePiece == Constantes.PION) {
+                        int directionPion;
+                        if (echiquier[i][j] > 0) {
+                            directionPion = -1;
+                        } else {
+                            directionPion = 1;
                         }
-                    else if (typePiece == Constantes.CAVALIER) { // verifie si c'est un cavalier
 
-                        for (int x = 0; x < echiquier.length; x++) {
-                            for (int y = 0; y < echiquier[x].length; y++) {
-                                if (moveKnight(echiquier, i, j, x, y)) {
-                                    coups.add(new int[]{i, j, x, y});
-                                }
+                        int[] dl = {directionPion, 2 * directionPion, directionPion, directionPion}; // c'est la liste des variations de la direction avec tous les coups qu'un pion peut faire
+                        /* Exemple :
+                        * Si je suis en e2, je peux uniquement aller en e3, e4, d3 et f3.
+                        * Lorsqu'on regarde la ligne, pour aller en e3 elle augmente/diminue de 1, pour e4 et 2, et pour d3 et f3 aussi de 1
+                        * On retrouve donc notre tableau. Pour les colonnes, c'est le même principe, mais pas besoin de connaitre la direction donc on l'écrit en clair.
+                        * */
+                        int[] dc = {0, 0, -1, 1};
 
+                        for (int k = 0; k < 4; k++) {
+                            int la = i + dl[k];
+                            int ca = j + dc[k];
+                            if (la >= 0 && la < 8 && ca >= 0 && ca < 8 && movePawn(echiquier, i, j, la, ca)) { // on vérifie que le coups avec les coordonnées + les variations est possible
+                                coups.add(new int[]{i, j, la, ca});
                             }
                         }
                     }
-                    else if (typePiece == Constantes.ROI) { // verifie si c'est un roi
 
-                        for (int x = 0; x < echiquier.length; x++) {
-                            for (int y = 0; y < echiquier[x].length; y++) {
-                                if (moveKing(echiquier, i, j, x, y)) {
-                                    coups.add(new int[]{i, j, x, y});
-                                }
+                    else if (typePiece == Constantes.CAVALIER) {
+                        int[] dl = {-2, -2, -1, -1, 1, 1, 2, 2}; // exactement le même principe que pour le pion
+                        int[] dc = {-1, 1, -2, 2, -2, 2, -1, 1};
 
+                        for (int k = 0; k < 8; k++) {
+                            int la = i + dl[k];
+                            int ca = j + dc[k];
+                            if (la >= 0 && la < 8 && ca >= 0 && ca < 8 && moveKnight(echiquier, i, j, la, ca)) {
+                                coups.add(new int[]{i, j, la, ca});
+                            }
+                        }
+                    }
+                    else if (typePiece == Constantes.ROI) {
+                        int[] dl = {-1, -1, -1, 0, 0, 1, 1, 1}; // encore le même principe que pour le pion
+                        int[] dc = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+                        for (int k = 0; k < 8; k++) {
+                            int la = i + dl[k];
+                            int ca = j + dc[k];
+                            if (la >= 0 && la < 8 && ca >= 0 && ca < 8
+                                    && moveKing(echiquier, i, j, la, ca)) {
+                                coups.add(new int[]{i, j, la, ca});
                             }
                         }
                     }
