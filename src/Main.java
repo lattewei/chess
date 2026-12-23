@@ -6,38 +6,49 @@ public class Main {
 
         int[][] echiquier = new int[8][8];
         Scanner sc = new Scanner(System.in);
-        String coordinate;
-        int ligneDepart, colonneDepart, ligneArrivee, colonneArrivee;
-
-        int[][] directions;
+        boolean enCours = true;
+        boolean blanc = true;
 
         Affichage.clear();
         Initialisation.initialiserEchiquier(echiquier);
-
         Affichage.afficherEchiquier(echiquier);
-
-        int[] posDepart = new int[2];
-        int[] posArrivee = new int[2];
-
-        boolean enCours = true;
-
-        boolean blanc = true;
-        Affichage.afficherTour(blanc);
-        blanc = !blanc;
-
 
         while (enCours) {
 
+            Affichage.afficherTour(blanc);
 
-            Mouvement.deplacerPiece(echiquier, Utilisateur.saisirCoup(sc));
+            int[] coup = Utilisateur.saisirCoup(sc);
+
+            if (coup == null) {          // "quit"
+                break;
+            }
+
+            int couleur = blanc ? Constantes.BLANC : Constantes.NOIR;
+
+            if (!Regles.estCoupLegal(echiquier, coup, couleur)) {
+                System.out.println("Coup illégal, réessayez.");
+                continue; // continue fais recommencer la boucle au début, ducoup ca change pas le joueur qui doit jouer
+            }
+
+            Mouvement.deplacerPiece(echiquier, coup);
+            blanc = !blanc;
 
             Affichage.clear();
             Affichage.afficherEchiquier(echiquier);
 
-            Affichage.afficherTour(blanc);
-            blanc = !blanc;
+            int adversaire = -couleur;
 
-
+            if (Regles.estEnEchecEtMat(echiquier, adversaire)) {
+                System.out.println("Échec et mat ! Les " + (couleur == Constantes.BLANC ? "blancs" : "noirs") + " gagnent.");
+                enCours = false;
+            } else if (Regles.estEnPat(echiquier, adversaire)) {
+                System.out.println("Pat ! Match nul.");
+                enCours = false;
+            } else if (Regles.estEnEchec(echiquier, adversaire)) {
+                System.out.println("Échec !");
+            }
         }
+
+        sc.close();
     }
 }

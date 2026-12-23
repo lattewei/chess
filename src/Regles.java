@@ -73,6 +73,23 @@ public class Regles {
         return false;
 
     }
+
+    public static boolean estCoupLegal(int[][] echiquier, int[] coup, int couleur) {
+        if (coup == null) {
+            return false;
+        }
+
+        ArrayList<int[]> legaux = coupsLegaux(echiquier, couleur);
+
+        for (int i = 0; i < legaux.size(); i++) {
+            int[] c = legaux.get(i);
+            if (c[0] == coup[0] && c[1] == coup[1] && c[2] == coup[2] && c[3] == coup[3]) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
+
 
 
