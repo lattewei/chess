@@ -7,48 +7,129 @@ public class IA {
     public static final int PROFONDEUR = 4;
     public static final int INFINI = 100000;
 
-    
+    public static int[][] tablePion = {
+            {  0,   0,   0,   0,   0,   0,   0,   0},
+            { 50,  50,  50,  50,  50,  50,  50,  50},
+            { 10,  10,  20,  30,  30,  20,  10,  10},
+            {  5,   5,  10,  25,  25,  10,   5,   5},
+            {  0,   0,   0,  20,  20,   0,   0,   0},
+            {  5,  -5, -10,   0,   0, -10,  -5,   5},
+            {  5,  10,  10, -20, -20,  10,  10,   5},
+            {  0,   0,   0,   0,   0,   0,   0,   0}
+    };
+
+    public static int[][] tableCavalier = {
+            {-50, -40, -30, -30, -30, -30, -40, -50},
+            {-40, -20,   0,   0,   0,   0, -20, -40},
+            {-30,   0,  10,  15,  15,  10,   0, -30},
+            {-30,   5,  15,  20,  20,  15,   5, -30},
+            {-30,   0,  15,  20,  20,  15,   0, -30},
+            {-30,   5,  10,  15,  15,  10,   5, -30},
+            {-40, -20,   0,   5,   5,   0, -20, -40},
+            {-50, -40, -30, -30, -30, -30, -40, -50}
+    };
+
+    public static int[][] tableFou = {
+            {-20, -10, -10, -10, -10, -10, -10, -20},
+            {-10,   0,   0,   0,   0,   0,   0, -10},
+            {-10,   0,   5,  10,  10,   5,   0, -10},
+            {-10,   5,   5,  10,  10,   5,   5, -10},
+            {-10,   0,  10,  10,  10,  10,   0, -10},
+            {-10,  10,  10,  10,  10,  10,  10, -10},
+            {-10,   5,   0,   0,   0,   0,   5, -10},
+            {-20, -10, -10, -10, -10, -10, -10, -20}
+    };
+
+    public static int[][] tableTour = {
+            {  0,  0,  0,  0,  0,  0,  0,  0},
+            {  5, 10, 10, 10, 10, 10, 10,  5},
+            { -5,  0,  0,  0,  0,  0,  0, -5},
+            { -5,  0,  0,  0,  0,  0,  0, -5},
+            { -5,  0,  0,  0,  0,  0,  0, -5},
+            { -5,  0,  0,  0,  0,  0,  0, -5},
+            { -5,  0,  0,  0,  0,  0,  0, -5},
+            {  0,  0,  0,  5,  5,  0,  0,  0}
+    };
+
+    public static int[][] tableDame = {
+            {-20, -10, -10,  -5,  -5, -10, -10, -20},
+            {-10,   0,   0,   0,   0,   0,   0, -10},
+            {-10,   0,   5,   5,   5,   5,   0, -10},
+            { -5,   0,   5,   5,   5,   5,   0,  -5},
+            {  0,   0,   5,   5,   5,   5,   0,  -5},
+            {-10,   5,   5,   5,   5,   5,   0, -10},
+            {-10,   0,   5,   0,   0,   0,   0, -10},
+            {-20, -10, -10,  -5,  -5, -10, -10, -20}
+    };
+
+    public static int[][] tableRoi = {
+            {-30, -40, -40, -50, -50, -40, -40, -30},
+            {-30, -40, -40, -50, -50, -40, -40, -30},
+            {-30, -40, -40, -50, -50, -40, -40, -30},
+            {-30, -40, -40, -50, -50, -40, -40, -30},
+            {-20, -30, -30, -40, -40, -30, -30, -20},
+            {-10, -20, -20, -20, -20, -20, -20, -10},
+            { 20,  20,   0,   0,   0,   0,  20,  20},
+            { 20,  30,  10,   0,   0,  10,  30,  20}
+    };
 
     public static int evaluer(int[][] echiquier) {
 
         int somme = 0;
 
-        for (int i = 0; i < echiquier.length; i++) {
-            for (int j = 0; j < echiquier[i].length; j++) {
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
 
-                if (Math.abs(echiquier[i][j]) == Constantes.PION) {
-                    if (echiquier[i][j] > 0) {
-                        somme += 1;
-                    } else {
-                        somme -= 1;
-                    }
+                int piece = echiquier[i][j];
 
-                } else if (Math.abs(echiquier[i][j]) == Constantes.CAVALIER || Math.abs(echiquier[i][j]) == Constantes.FOU) {
+                if (piece == Constantes.PION) {
+                    somme += 100 + tablePion[i][j];
+                }
 
-                    if (echiquier[i][j] > 0) {
-                        somme += 3;
-                    } else {
-                        somme -= 3;
-                    }
+                else if (piece == -Constantes.PION) {
+                    somme -= 100 + tablePion[7 - i][7 - j];
+                }
 
-                } else if (Math.abs(echiquier[i][j]) == Constantes.TOUR) {
+                else if (piece == Constantes.CAVALIER) {
+                    somme += 320 + tableCavalier[i][j];
+                }
 
-                    if (echiquier[i][j] > 0) {
-                        somme += 5;
-                    } else {
-                        somme -= 5;
-                    }
-                } else if (Math.abs(echiquier[i][j]) == Constantes.DAME) {
+                else if (piece == -Constantes.CAVALIER) {
+                    somme -= 320 + tableCavalier[7 - i][7 - j];
+                }
 
-                    if (echiquier[i][j] > 0) {
-                        somme += 9;
-                    } else {
-                        somme -= 9;
-                    }
+                else if (piece == Constantes.FOU) {
+                    somme += 330 + tableFou[i][j];
+                }
 
+                else if (piece == -Constantes.FOU) {
+                    somme -= 330 + tableFou[7 - i][7 - j];
+                }
+
+                else if (piece == Constantes.TOUR) {
+                    somme += 500 + tableTour[i][j];
+                }
+
+                else if (piece == -Constantes.TOUR) {
+                    somme -= 500 + tableTour[7 - i][7 - j];
+                }
+
+                else if (piece == Constantes.DAME) {
+                    somme += 900 + tableDame[i][j];
+                }
+
+                else if (piece == -Constantes.DAME) {
+                    somme -= 900 + tableDame[7 - i][7 - j];
+                }
+
+                else if (piece == Constantes.ROI) {
+                    somme += tableRoi[i][j];
+                }
+
+                else if (piece == -Constantes.ROI) {
+                    somme -= tableRoi[7 - i][7 - j];
                 }
             }
-
         }
 
         return somme;
