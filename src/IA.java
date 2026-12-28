@@ -1,6 +1,13 @@
 import java.util.ArrayList;
 
+
+
 public class IA {
+
+    public static final int PROFONDEUR = 4;
+    public static final int INFINI = 100000;
+
+    
 
     public static int evaluer(int[][] echiquier) {
 
@@ -60,7 +67,7 @@ public class IA {
         int note;
 
 
-        ArrayList<int[]> legaux = new ArrayList<>();
+        ArrayList<int[]> legaux;
         legaux = Regles.coupsLegaux(echiquier, couleur);
 
 
@@ -72,7 +79,7 @@ public class IA {
 
             }
             Mouvement.deplacerPiece(copie, legaux.get(i));
-            note = evaluer(copie);
+            note = minimax(copie, -couleur, PROFONDEUR-1);
             if (couleur == Constantes.BLANC) {
                 if (note > meilleureNote) {
                     meilleureNote = note;
@@ -91,5 +98,84 @@ public class IA {
         }
         return meilleurCoup;
     }
+
+    public static int minimax(int[][] echiquier, int couleur, int profondeur) {
+
+        if (profondeur == 0) {
+
+            return evaluer(echiquier);
+        }
+
+        int max;
+        int score;
+        int[][] copie;
+
+        ArrayList<int[]> legaux = Regles.coupsLegaux(echiquier, couleur);
+
+        if (legaux.size() == 0) {
+
+            if (Regles.estEnEchec(echiquier, couleur)) {
+
+                if (couleur == Constantes.BLANC) {
+
+                    return -INFINI;
+
+                }
+                else {
+
+                    return INFINI;
+                }
+            }
+            else {
+                return 0;
+            }
+
+        }
+
+        if (couleur == Constantes.BLANC) {
+
+            max = -INFINI;
+            for (int i = 0; i < legaux.size(); i++) {
+                copie = new int[8][8];
+                for (int j = 0; j < echiquier.length; j++) {
+                    copie[j] = echiquier[j].clone();
+
+                }
+                Mouvement.deplacerPiece(copie, legaux.get(i));
+                score = minimax(copie, -couleur, (profondeur-1));
+                if (score > max) {
+                    max = score;
+                }
+
+
+
+
+            }
+            return max;
+        }
+        else {
+
+            max = INFINI;
+            for (int i = 0; i < legaux.size(); i++) {
+                copie = new int[8][8];
+                for (int j = 0; j < echiquier.length; j++) {
+                    copie[j] = echiquier[j].clone();
+
+                }
+                Mouvement.deplacerPiece(copie, legaux.get(i));
+                score = minimax(copie, -couleur, (profondeur-1));
+                if (score < max) {
+                    max = score;
+                }
+
+
+
+
+            }
+            return max;
+        }
+    }
+
+    
 
 }
